@@ -32,6 +32,7 @@
   phone.addEventListener('change',()=>mobile(false));
   function preserveAnchor(){const l=one('.lang');l.setAttribute('href',l.getAttribute('href').split('#')[0]+location.hash);}
   preserveAnchor();window.addEventListener('hashchange',preserveAnchor);
+
   const norm=v=>v.toLowerCase().replace(/[’'?!？。]/g,'').trim();
   const keys=JSON.parse(byId('data').textContent);
   const finder=byId('finder'),input=byId('lookup'),result=byId('matches');
@@ -50,21 +51,6 @@
   result.addEventListener('click',e=>{if(e.target.closest('a')){finder.close();if(byId('filterfaq')){byId('filterfaq').value='';byId('filterfaq').dispatchEvent(new Event('input'));}}});
   finder.querySelector('form').addEventListener('submit',e=>{e.preventDefault();result.querySelector('a')?.click();});
   for(const dialog of all('dialog'))dialog.addEventListener('click',e=>{if(dialog===e.target)dialog.close();});
-  const hero=one('.hero');
-  if(hero){
-    const dots=all('.tick'),plates=all('.heroimage'),copies=all('.herocopy');
-    let index=0,x,y;
-    function show(i){
-      index=(i+dots.length)%dots.length;
-      copies.forEach((c,j)=>{c.hidden=j!==index;dots[j].setAttribute('aria-pressed',String(index===j));plates[j].setAttribute('aria-hidden',String(index!==j));});
-    }
-    one('.prev').addEventListener('click',()=>show(index-1));
-    one('.next').addEventListener('click',()=>show(index+1));
-    dots.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
-    hero.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(index+(e.key==='ArrowLeft'?-1:1));dots[index].focus();}});
-    hero.addEventListener('touchstart',e=>{x=e.changedTouches[0].clientX;y=e.changedTouches[0].clientY;},{passive:true});
-    hero.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>56&&Math.abs(dy)<Math.abs(dx)*.6)show(index+(dx<0?1:-1));},{passive:true});
-  }
   const f=byId('filterfaq');
   if(f){
     function openQuestion(){
@@ -74,21 +60,68 @@
     f.addEventListener('input',()=>{
       const qs=all('.questions details');
       for(const q of qs)q.hidden=!norm(q.textContent).includes(norm(f.value));
-      byId('faq-empty').hidden=qs.some(q=>!q.hidden);
+      const n=qs.filter(q=>!q.hidden).length;byId('faq-empty').hidden=n>0;byId('faq-count').textContent=f.value&&n?tr(n+' result'+(n===1?'':'s'),'找到 '+n+' 项'):'';
     });
     const opts=all('.fit-choice button');
     for(const o of opts)o.addEventListener('click',()=>{opts.forEach(b=>b.setAttribute('aria-pressed',String(b===o)));byId('fit-reply').textContent=o.dataset.reply;});
     window.addEventListener('hashchange',openQuestion);window.addEventListener('load',openQuestion);
     result.addEventListener('click',()=>setTimeout(openQuestion,50));
   }
+
+  const align=byId('align');
+  if(align){
+    align.addEventListener('click',()=>{
+      const joined=byId('drawing').classList.toggle('joined');
+      align.setAttribute('aria-pressed',String(joined));
+      align.querySelector('span').textContent=joined?tr('Separate the circles','分开两个圆'):tr('Overlay the circles','叠放两个圆');
+      byId('fitmsg').textContent=joined?
+        tr('The disc is about 2.18 times as wide as this opening.','这片滤片的直径约为示例瓶口内径的 2.18 倍。'):
+        tr('Same scale. Other bottles may have different openings.','按同一比例绘制。不同水瓶的瓶口大小可能不同。');
+    });
+  }
+  function choices(selector,fn){
+    const buttons=all(selector);
+    buttons.forEach((b,i)=>{
+      b.addEventListener('click',()=>{
+        buttons.forEach((q,j)=>q.setAttribute('aria-pressed',String(i===j)));
+        fn(b,i);
+      });
+      b.addEventListener('keydown',e=>{
+        if(!['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(e.key))return;
+        e.preventDefault();
+        const inc=['ArrowLeft','ArrowUp'].includes(e.key)?-1:1;
+        const next=buttons[(i+inc+buttons.length)%buttons.length];
+        next.focus({preventScroll:true}); next.click();
+      });
+    });
+  }
+  choices('.choose',(button,i)=>{
+    for(const cls of ['.prototype','.build-copy'])all(cls).forEach((e,j)=>e.hidden=j!==i);
+  });
+  choices('.topic',(button,i)=>{
+    const n=button.dataset.num,leaf=byId('leaf'),open=one('.paperlink'),read=one('.readpaper');
+    leaf.src='paper'+(zh?'-zh':'')+'-'+n+'.jpg';
+    leaf.alt=button.querySelector('span').textContent;
+    open.href=read.href=read.getAttribute('href').split('#')[0]+'#page='+n;
+    open.setAttribute('aria-label',button.dataset.label);
+    read.querySelector('span').textContent=button.dataset.label;
+  });
   if(byId('frequency')){
     const freq=byId('frequency');
     function calc(){
-      const n=Number(freq.value);byId('weekly').textContent=n;byId('annual').textContent=n*52;byId('math').textContent=n+' × 52 = '+(n*52);
+      const n=Number(freq.value);
+      byId('weekly').textContent=n;
+      byId('annual').textContent=n*52;
+      byId('math').textContent=n+' × 52 = '+(n*52);
+      freq.setAttribute('aria-valuetext',tr(n+' bottle'+(n===1?'':'s')+' per week','每周 '+n+' 瓶'));
+      one('.calendar').style.setProperty('--uses',String(n));
+      const sum=(n*52000).toLocaleString('en-US');
+      byId('aggregate').textContent=tr('For 1,000 people, that would be '+sum+' heads and as many wrappers each year.','按 1,000 人算，一年要用掉 '+sum+' 个滤头和同样多的包装。');
     }
     freq.addEventListener('input',calc);calc();
   }
-  
+
+
   const viewer=byId('viewer');
   if(viewer){
     const image=byId('photo'),frame=byId('image-window'),choices=byId('micro-choices');
@@ -103,13 +136,22 @@
       const initial=button.querySelector('img');image.src=initial.currentSrc||initial.src;
       const micro=!!button.closest('.micro');
       byId('viewer-label').textContent=micro?tr('Microscope images','显微照片'):button.closest('.drawings')?tr('Concept drawing','概念示意图'):tr('Lab photograph','实验实拍');
-      choices.hidden=!micro;if(micro)view(0);else{frame.className='';byId('photo-caption').textContent=image.alt=initial.alt;}
+      choices.hidden=!micro;
+      frame.querySelector('.compare-photo')?.remove();
+      image.hidden=micro;
+      if(micro){
+        const board=button.querySelector('.compare-photo').cloneNode(true);
+        for(const im of board.querySelectorAll('img'))im.alt='';
+        frame.append(board);
+        view(0);
+      }else{frame.className='';byId('photo-caption').textContent=image.alt=initial.alt;}
       viewer.showModal();
     });
     viewer.querySelector('.close').addEventListener('click',()=>viewer.close());
   }
-  if(byId('mech')){
-      // Two radial tiers. Keep the folded tips within the 52-unit neck until
+
+  if(byId("mech")){
+  // Two radial tiers. Keep the folded tips within the 52-unit neck until
   // the whole head has passed through it, in either direction.
   const slider = byId('slider'), play = byId('play');
   const steps = all('.step');
@@ -227,7 +269,5 @@
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
   reduced.addEventListener('change',pause);
   draw(200);
-
   }
 })();
-
