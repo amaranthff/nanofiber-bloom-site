@@ -238,20 +238,48 @@
   }
   const ask=byId('question-form');
   if(ask){
-    const body=byId('bodycopy'), topic=byId('subject'), status=byId('ask-status');
-    ask.addEventListener('input',()=>{status.textContent='';body.setCustomValidity('');});
+    const body=byId('bodycopy'), topic=byId('subject'), role=byId('role'), status=byId('ask-status');
+    const selected=el=>el.selectedOptions[0].textContent;
+    ask.addEventListener('input',()=>{status.textContent='';body.setCustomValidity('')});
+    const message=()=>{
+      if(!body.value.trim())body.setCustomValidity(tr('Please write a question or suggestion.','请写下你的问题或建议。'));
+      if(!ask.reportValidity())return '';
+      return ['Nanofiber Bloom',selected(topic),...(role.value?[selected(role)]:[])].join(' / ')+'\n\n'+body.value.trim();
+    };
     ask.addEventListener('submit',async e=>{
       e.preventDefault();
-      if(!body.value.trim()){body.setCustomValidity(tr('Please write a question.','请写下你的问题。'));body.reportValidity();return;}
-      const msg=topic.value+' — '+body.value.trim();
-      try {
+      const msg=message(); if(!msg)return;
+      try{
         await navigator.clipboard.writeText(msg);
-        status.textContent=tr('Copied. Paste it into a new GitHub issue if you want to share it.','已复制。如要公开提问，请粘贴到 GitHub 新问题中。');
-      } catch {
+        status.textContent=tr('Copied. Paste your draft into GitHub and review it before posting.','已复制。粘贴到 GitHub，核对后再发布。');
+      }catch{
         body.focus();body.select();
-        status.textContent=tr('Your browser blocked copying. Copy the selected text manually.','当前浏览器限制自动复制，请手动复制选中的问题。');
+        status.textContent=tr('Copy the selected text manually, or save the draft as a text file.','请手动复制选中的文字，或把草稿保存为文本。');
       }
     });
+    byId('save-draft').addEventListener('click',()=>{
+      const msg=message(); if(!msg)return;
+      const file=new Blob(['\ufeff'+msg+'\n'],{type:'text/plain;charset=utf-8'});
+      const u=URL.createObjectURL(file),el=document.createElement('a');
+      el.href=u;el.download='Nanofiber-Bloom-'+topic.value+'.txt';
+      document.body.append(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);
+      status.textContent=tr('Text file prepared. Your draft has not been posted.','文本文件已生成。草稿尚未发布。');
+    });
+  }
+
+  const trip=byId('trip');
+  if(trip){
+    const mins=n=>tr(n+(n===1?' minute':' minutes'),n+' 分钟');
+    const compareTime=()=>{
+      const n=Number(trip.value),left=n-3;
+      byId('trip-time').textContent=tr(n+' min',mins(n));
+      trip.setAttribute('aria-valuetext',mins(n));
+      byId('trip-out').textContent=(left>0)
+        ?tr('To match your trip, you’d have '+mins(left)+' to open the packet, attach the head, lift it out and find a bin.','要和接水一样快，拆包装、装滤头、取出和找垃圾桶只剩 '+mins(left)+'。')
+        :left===0?tr('Stirring would take the whole trip. Even opening the packet would put you over time.','光搅拌就用完了这三分钟。算上拆包装，就会比接水更久。')
+        :tr('Stirring alone would take '+mins(-left)+' longer than your trip.','光搅拌就会比接水多花 '+mins(-left)+'。');
+    }
+    trip.addEventListener('input',compareTime);compareTime();
   }
 
 
