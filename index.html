@@ -51,29 +51,22 @@ body.pg-index .b-story{display:block;width:100%;max-width:none;color:var(--bn-in
 }
 .b-down svg{filter:drop-shadow(0 1px 3px #0c243bde);transition:transform .23s}
 .b-down:is(:hover,:focus-visible) svg{transform:translateY(3px)}
-.b-story :is(a,summary):focus-visible{outline:3px solid #17418a;outline-offset:4px}
+.b-story a:focus-visible{outline:3px solid #17418a;outline-offset:4px}
 .b-story .b-down:focus-visible{outline-offset:-5px}
 .b-portrait figcaption{margin:1.1rem auto 0;font-size:clamp(.845rem,1.01vw,1.06rem);color:#58616a;font-weight:480;max-width:96%;line-height:1.48;text-wrap:balance}
 .b-portrait figcaption strong{font-weight:650;color:#343e49}
 .b-portrait figcaption span{padding-left:.82em;margin-left:.62em;border-left:1px solid #bec6ce}
 .b-intro{margin:0 auto;width:min(94%,96rem);padding:0}
-.b-intro summary{
- position:relative;display:flex;gap:1.12rem;justify-content:center;align-items:center;
- padding:clamp(1.7rem,2.45vw,2.65rem) 6px;min-height:4rem;color:#172027;
- font-size:clamp(1.43rem,2.18vw,2.25rem);font-weight:660;line-height:1.23;letter-spacing:-.025em;
+body.pg-index .b-intro #principles{
+ display:block;margin:0 auto;padding:clamp(1.7rem,2.45vw,2.65rem) 6px;color:#172027;
+ font-family:var(--sans);font-size:clamp(1.43rem,2.18vw,2.25rem);font-weight:660;line-height:1.23;letter-spacing:-.025em;
  scroll-margin-top:clamp(5rem,11svh,9rem)
 }
-.pg-index:lang(zh) .b-intro summary{letter-spacing:0}
-.b-intro summary:hover{color:var(--bn-active)}
-.b-intro summary::-webkit-details-marker{display:none}
-.b-join{display:grid;place-items:center;width:.8em;height:.8em;position:relative;flex:none}
-.b-join:before,.b-join:after{content:"";grid-area:1/1;width:100%;height:2px;background:currentColor}
-.b-join:after{transform:rotate(90deg);transition:transform .2s}
-.b-intro[open] .b-join:after{transform:rotate(0)}
+body.pg-index:lang(zh) .b-intro #principles{letter-spacing:0}
 .b-story .b-principles{width:100%;margin-inline:auto;display:grid;grid-template-columns:1.025fr .985fr 1fr;align-items:stretch;padding:.65rem 0 clamp(2.8rem,4.1vw,4.8rem)}
 .b-principles>div{padding-inline:clamp(1rem,2.22vw,2.78rem);display:flex;align-items:center;flex-direction:column;scroll-margin-top:8rem}
 .b-principles>div+div{border-left:1px solid #dce1e7}
-body.pg-index .b-principles h2{display:block;margin:0;line-height:1.18}
+body.pg-index .b-principles h3{display:block;margin:0;line-height:1.18}
 .b-story .b-principles .b-label{display:block;text-decoration:none;font-weight:670;font-size:clamp(1.22rem,1.61vw,1.85rem);letter-spacing:-.028em;line-height:1.25;color:var(--bn-ink)}
 .b-story .b-principles p,.b-story .b-choices{margin:.78rem auto 0;font-size:clamp(.99rem,1.14vw,1.26rem);color:var(--bn-copy);line-height:1.56;text-wrap:balance}
 .b-story .b-principles p{max-width:29em}
@@ -107,7 +100,7 @@ body.pg-index:lang(zh) .b-principles .b-label{letter-spacing:0}
 @media(max-width:740px){
  .b-portrait figcaption{font-size:.845rem;max-width:96%;margin-top:1rem}
  .b-portrait figcaption span{display:block;padding:0;margin:.1rem 0 0;border:0}
- .b-intro summary{font-size:clamp(1.188rem,5.5vw,1.62rem);gap:.72rem;padding-block:1.7rem;scroll-margin-top:6.8rem}
+ body.pg-index .b-intro #principles{font-size:clamp(1.188rem,5.5vw,1.62rem);padding-block:1.7rem;scroll-margin-top:6.8rem}
  .b-story .b-principles{display:block;width:96%;padding-block:.4rem 2.65rem}
  .b-story .b-principles>div{padding:0}
  .b-story .b-principles>div+div{margin-top:1.8rem;border:none}
@@ -124,7 +117,7 @@ body.pg-index:lang(zh) .b-principles .b-label{letter-spacing:0}
 @media(max-width:370px){
  .b-sky{padding-inline:.78rem}
  .b-story .b-actions a{font-size:.78rem}
- .b-intro summary{font-size:1.115rem}
+ body.pg-index .b-intro #principles{font-size:1.115rem}
  .b-story .b-principles .b-choices{font-size:.91rem}
 }
 @media(max-height:665px) and (orientation:portrait){
@@ -167,7 +160,7 @@ body.pg-index:lang(zh) .b-principles .b-label{letter-spacing:0}
  .b-story .b-principles p{text-wrap:pretty}
 }
 @media(prefers-reduced-motion:reduce){
- .b-join:after,.b-stage .b-down svg{transition:none}
+ .b-stage .b-down svg{transition:none}
 }
 .pg-index .oc.stats{border-top:1px solid var(--b-rule);padding-block:clamp(3.6rem,5.4vw,6.2rem);color:var(--bn-ink)}
 .pg-index .oc.trio-panel{padding-block:clamp(3rem,5vw,5rem);border-top:1px solid var(--b-rule)}
@@ -224,45 +217,18 @@ body.pg-index:lang(zh) .b-principles .b-label{letter-spacing:0}
  <div class="b-frame">
  <img src="bloom-scene.webp" width="1774" height="887" fetchpriority="high" alt="Bloom design concept. A white powered handle turns a shaft with two tiers of folding nanofiber petals in a water bottle.">
  </div>
- <a href="#principles" class="b-down" aria-label="Show our mission, vision and values" aria-controls="team-intro"><svg viewBox="0 0 28 14" width="26" height="13" fill="none" aria-hidden="true"><path d="m3 2.5 11 9 11-9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+ <a href="#principles" class="b-down" aria-label="Go to our mission, vision and values"><svg viewBox="0 0 28 14" width="26" height="13" fill="none" aria-hidden="true"><path d="m3 2.5 11 9 11-9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
  </div>
  <figcaption><strong>Bloom Electric Wand · Design concept</strong> <span>Only the hand-stirred prototype has been tested.</span></figcaption>
  </figure>
- <details class="b-intro" id="team-intro">
- <summary id="principles"><span>Mission, Vision &amp; Values</span><span class="b-join" aria-hidden="true"></span></summary>
+ <section class="b-intro" id="team-intro" aria-labelledby="principles">
+ <h2 id="principles" tabindex="-1">Mission, Vision &amp; Values</h2>
  <div class="b-principles">
- <div id="mission"><h2><a href="mission.html#mission" class="b-label">Our Mission</a></h2><p>We’re two students designing an electric wand to lift plastic particles out of bottled water between classes.</p></div>
- <div id="vision"><h2><a href="mission.html#vision" class="b-label">Our Vision</a></h2><p>We want anyone, anywhere, to be able to remove particles without needing a special bottle.</p></div>
- <div id="values"><h2><a href="mission.html#values" class="b-label">Our Values</a></h2><div class="b-choices"><a href="mission.html#reliability">Reliability</a><a href="mission.html#ingenuity">Ingenuity</a><a href="mission.html#precision">Precision</a><a href="mission.html#integrity">Integrity</a><a href="mission.html#drive">Drive</a><a href="mission.html#resilience">Resilience</a></div></div>
+ <div id="mission"><h3><a href="mission.html#mission" class="b-label">Our Mission</a></h3><p>We’re two students designing an electric wand to lift plastic particles out of bottled water between classes.</p></div>
+ <div id="vision"><h3><a href="mission.html#vision" class="b-label">Our Vision</a></h3><p>We want anyone, anywhere, to be able to remove particles without needing a special bottle.</p></div>
+ <div id="values"><h3><a href="mission.html#values" class="b-label">Our Values</a></h3><div class="b-choices"><a href="mission.html#reliability">Reliability</a><a href="mission.html#ingenuity">Ingenuity</a><a href="mission.html#precision">Precision</a><a href="mission.html#integrity">Integrity</a><a href="mission.html#drive">Drive</a><a href="mission.html#resilience">Resilience</a></div></div>
  </div>
- </details>
- <script>/* Native <details> still works if scripts are disabled. Reveal the team's story on deep links. */
-(() => {
-  const panel = document.getElementById('team-intro');
-  if (!panel) return;
-  const arrow = document.querySelector('.b-down');
-  const summary = panel.querySelector('summary');
-  const targetNames = ['#principles','#mission','#vision','#values'];
-  function reveal() {
-    if (targetNames.includes(location.hash)) panel.open = true;
-  }
-  arrow.addEventListener('click', event => {
-    if (event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-    panel.open = true;
-    summary.focus({preventScroll:true});
-  });
-  panel.addEventListener('toggle', () => {
-    if (!panel.open && targetNames.includes(location.hash)) {
-      try { history.replaceState(history.state,'',location.pathname + location.search); }
-      catch (_) { return; }
-      window.dispatchEvent(new Event('hashchange'));
-    }
-  });
-  window.addEventListener('hashchange', reveal);
-  window.addEventListener('pageshow', reveal);
-  reveal();
-})();
-</script>
+ </section>
  </section><section class="oc stats" aria-label="Design targets"><a href="concept.html#testing"><svg class="line-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M25 8h14v8H25zM27 16v6c0 6-8 5-8 15v14q0 5 5 5h16q5 0 5-5V37c0-10-8-9-8-15v-6"/><path d="M19 38q5-4 13-1t13-1M24 45h16m-16 5h16"/></svg><strong>500 <span>mL</span></strong><p>Bottle size we are designing for</p></a><a href="concept.html#motion"><svg class="line-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="32" cy="35" r="19"/><path d="M32 16V9m-6 0h12m11 14 5-5m-7-3 10 10M32 23v12l8 5M20 34h-2m28 0h-2m-12 12v2"/></svg><strong>3 <span>min</span></strong><p>Planned stirring time</p></a><a href="wand.html#features"><svg class="line-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M32 8v48M11 33q18 3 21-14 3 17 21 14-9 10-21 2-12 8-21-2ZM13 47q16 3 19-10 3 13 19 10-6 9-19 4-13 5-19-4Z"/><rect x="27" y="13" width="10" height="6" rx="2"/></svg><strong>2 <span>tiers</span></strong><p>Folding petals on one head</p></a></section><section class="oc trio-panel" id="value"><h2>Unique Value</h2><div><article><svg class="line-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 23h26v21H20zM25 19v4m16-4v4M20 28h-4v11h4M46 29h5v9h-5m6-4h7M25 44l-3 4m19-4 3 4M22 48h22"/><path d="m34 26-5 8h7l-4 7"/></svg><h3><a href="wand.html#drive">Motor-driven stirring</a></h3><p>Hold the handle still. A small motor would turn the shaft so you wouldn’t need to stir by hand.</p></article><article><svg class="line-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M32 8v48M12 14h40m-37 0v10m34-10v10M26 26h12v6H26zM27 32Q24 46 8 47q12 12 24-1 12 13 24 1-16-1-19-15M6 32h11l-4-5m4 5-4 5m45-5H47l4-5m-4 5 4 5"/></svg><h3><a href="concept.html#motion">A head that folds</a></h3><p>The petals would open below the narrow neck, then fold in again to avoid scraping the rim on the way out.</p></article><article><svg class="line-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><g transform="rotate(33 32 32)"><rect x="24" y="4" width="16" height="25" rx="6"/><path d="M24 24h16M32 14v4m0 22v20m-5-20h10M20 35H10m34 0h10M15 30l5 5-5 5m34-10-5 5 5 5M28 29v2h8v-2"/></g></svg><h3><a href="responsibility.html#waste">One handle to keep</a></h3><p>The motor stays in the handle. A fresh head would snap on for each bottle, leaving the original opening free to drink or pour.</p></article></div></section><div class="oc bloom-films" id="capture" role="region" aria-label="Electric wand films">
  <div class="movie-nav">
   <a href="#capture" aria-controls="capture-view"><span>From bottle to fiber</span><time datetime="PT32S">0:32</time></a>
