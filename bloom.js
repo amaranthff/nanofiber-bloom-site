@@ -5,7 +5,7 @@
   const one=q=>document.querySelector(q),zh=document.documentElement.lang.startsWith('zh'),tr=(en,cn)=>zh?cn:en;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const phone=matchMedia('(max-width:61.9rem)');
-  const primary=byId('primary'),hamb=one('.hamb'),units=all('.navunit');
+  const primary=byId('primary'),hamb=one('.hamb'),units=all('.navunit').filter(u=>u.querySelector('.expand'));
   let closeTimer;
   const expand=(u,open)=>{
     u.querySelector('.drop').hidden=!open;
@@ -135,7 +135,7 @@
     for(const button of all('.zoom'))button.addEventListener('click',()=>{
       const initial=button.querySelector('img');image.src=initial.currentSrc||initial.src;
       const micro=!!button.closest('.micro');
-      byId('viewer-label').textContent=micro?tr('Microscope images','显微照片'):button.closest('.drawings')?tr('Concept drawing','概念示意图'):tr('Lab photograph','实验实拍');
+      byId('viewer-label').textContent=micro?tr('Microscope images','显微照片'):(button.closest('.drawings')||/^(?:insert|open|close)\.jpg$/.test(initial.getAttribute('src')))?tr('Concept drawing','概念示意图'):tr('Lab photograph','实验实拍');
       choices.hidden=!micro;
       frame.querySelector('.compare-photo')?.remove();
       image.hidden=micro;
@@ -149,6 +149,84 @@
     });
     viewer.querySelector('.close').addEventListener('click',()=>viewer.close());
   }
+
+
+  const assembly=byId('replica');
+  if(assembly) {
+    const mount=byId('turntable'), parent=one('#replica .parts'),shaft=one('#replica .shaft');
+    const blades=all('#replica .blade'),separate=one('.explode');
+    let yaw=.022, tilt=.64,viewScale=1,separation=0,grab=null,phase=null;
+    const angle=t=>Math.round(t*10000)/10000;
+    // Each round sheet is an upright surface around the same axis.
+    // Project its horizontal radius and vertical axis separately onto the view plane.
+    function draw(){
+      const cs=Math.cos(tilt),sn=Math.sin(tilt),dx=312;
+      const radius3D=102+separation*66;
+      const high=Math.max(cs*150,radius3D*Math.abs(sn)+95);
+      const low=Math.max(cs*273,radius3D*Math.abs(sn)+95);
+      const scale=Math.min(viewScale,486/(low+high),296/(radius3D+95));
+      const dy=254+(high-low)*scale*.5;
+      const placed=[[0,shaft]],radius=102+separation*66;
+      shaft.setAttribute('transform','translate('+dx+' '+dy+') scale('+scale+' '+cs*scale+')');
+      blades.forEach((el,i)=>{
+        const v=yaw+2*Math.PI*i/blades.length,x=Math.cos(v),z=Math.sin(v);
+        placed.push([z,el]);
+        let span=Math.abs(x)<.013 ? (x<0?-.013:.013) : x;
+        el.setAttribute('transform','matrix('+[span*scale,z*sn*scale,0,cs*scale,dx+radius*x*scale,dy+radius*z*sn*scale].map(angle).join(' ')+')');
+      });
+      for(const [,node] of placed.sort((a,b)=>a[0]-b[0]))parent.append(node);
+      separate.setAttribute('aria-pressed',separation>.5?'true':'false');
+      separate.querySelector('span').textContent=separation>.5?tr('Reassemble','重新组装'):tr('Separate parts','拆开部件');
+      one('.rotate-minus').disabled=viewScale<.78;
+      one('.rotate-plus').disabled=viewScale>1.22;
+    }
+    function spread(to){
+      cancelAnimationFrame(phase);
+      if(reduced.matches||document.hidden){separation=to;draw();return;}
+      const start=performance.now(),initial=separation;
+      const animate=now=>{const n=Math.min(1,(now-start)/370);separation=initial+(to-initial)*(n*(2-n));draw();if(n<1)phase=requestAnimationFrame(animate)};
+      phase=requestAnimationFrame(animate);
+    }
+    function manipulate(op){
+      if(op==='turnleft'||op==='turnright')yaw+=(op==='turnleft'?-1:1)*Math.PI/7;
+      if(op==='plus'||op==='minus')viewScale=Math.max(.76,Math.min(1.24,viewScale+(op==='plus'?.12:-.12)));
+      if(op==='up'||op==='down')tilt=Math.max(-1.24,Math.min(1.24,tilt+(op==='up'?-.15:.15)));
+      if(op==='reset'){cancelAnimationFrame(phase);yaw=.022;tilt=.64;viewScale=1;separation=0;one('.part[data-part="2"]').open=true;}
+      draw();
+    }
+    const bindings={ArrowLeft:'turnleft',ArrowRight:'turnright',ArrowUp:'up',ArrowDown:'down','+':'plus','=':'plus','-':'minus',Home:'reset'};
+    mount.addEventListener('keydown',e=>{if(bindings[e.key]){e.preventDefault();manipulate(bindings[e.key]);}});
+    mount.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;mount.setPointerCapture(e.pointerId);grab=[e.clientX,e.clientY,yaw,tilt];mount.classList.add('rotating');});
+    mount.addEventListener('pointermove',e=>{
+      if(!grab||!e.isPrimary)return;
+      yaw=grab[2]+(e.clientX-grab[0])*5.4/mount.clientWidth;
+      tilt=Math.min(1.24,Math.max(-1.24,grab[3]+(e.clientY-grab[1])*3/mount.clientHeight));draw();
+    });
+    for(const name of ['lostpointercapture','pointerup','pointercancel'])mount.addEventListener(name,()=>{grab=null;mount.classList.remove('rotating');});
+    for(const button of all('.spin-tools button'))button.addEventListener('click',()=>manipulate(button.dataset.op));
+    separate.addEventListener('click',()=>spread(separation>.5?0:1));
+    const highlight=()=>{assembly.dataset.part=one('.partlist [open]')?.dataset.part||'all';};
+    for(const detail of all('.partlist details'))detail.addEventListener('toggle',highlight);
+    highlight();draw();
+  }
+  const ask=byId('question-form');
+  if(ask){
+    const body=byId('bodycopy'), topic=byId('subject'), status=byId('ask-status');
+    ask.addEventListener('input',()=>{status.textContent='';body.setCustomValidity('');});
+    ask.addEventListener('submit',async e=>{
+      e.preventDefault();
+      if(!body.value.trim()){body.setCustomValidity(tr('Please write a question.','请写下你的问题。'));body.reportValidity();return;}
+      const msg=topic.value+' — '+body.value.trim();
+      try {
+        await navigator.clipboard.writeText(msg);
+        status.textContent=tr('Copied. Paste it into a new GitHub issue if you want to share it.','已复制。如要公开提问，请粘贴到 GitHub 新问题中。');
+      } catch {
+        body.focus();body.select();
+        status.textContent=tr('Your browser blocked copying. Copy the selected text manually.','当前浏览器限制自动复制，请手动复制选中的问题。');
+      }
+    });
+  }
+
 
   if(byId("mech")){
   // Two radial tiers. Keep the folded tips within the 52-unit neck until
