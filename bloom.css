@@ -1369,9 +1369,9 @@ body:lang(zh) p{line-height:1.72}
  #mast .logo img{width:61px}
  #mast .hamb span{padding:9px 14px;font-size:14px}
  .oc-banner.home-hero,.oc-banner.product-hero{display:flex;align-items:flex-start;aspect-ratio:auto;min-height:0;flex-direction:column;padding:0;isolation:isolate;background:#05213e}
- .home-hero .hero-text,.product-hero>.hero-text{max-width:100%;padding:28px 22px 4px;z-index:1;order:0;background:linear-gradient(120deg,#041a34,#0b3153);text-align:left}
+ .home-hero .hero-text{max-width:100%;padding:28px 22px 4px;z-index:1;order:0;background:linear-gradient(120deg,#041a34,#0b3153);text-align:left}
  .home-hero .hero-photo,.product-hero .hero-photo{position:relative;z-index:0;inset:auto;width:100%;height:auto;aspect-ratio:1.025;object-fit:cover;object-position:92% 50%;order:1}
- .home-hero .hero-text:after,.product-hero .hero-text:after{content:"";pointer-events:none;position:absolute;inset:auto 0;height:15px;margin-top:4px;display:block;background:linear-gradient(180deg,#082b49,transparent)}
+ .home-hero .hero-text:after{content:"";pointer-events:none;position:absolute;inset:auto 0;height:15px;margin-top:4px;display:block;background:linear-gradient(180deg,#082b49,transparent)}
  .home-hero .hero-note{left:22px;bottom:15px;font-size:12px;z-index:2;text-shadow:0 1px 4px #000}
  .hero-link{font-size:15px;gap:10px;min-height:36px;margin:10px 0 0}
  .oc-banner .hero-text{font-size:16px}
@@ -1449,3 +1449,83 @@ body:lang(zh) p{line-height:1.72}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:0s!important}}
 
+
+/* Shared navigation and title frames for Bloom's bilingual site. */
+:root{--bn-ink:#172027;--bn-copy:#414b56;--bn-faint:#e2e6eb;--bn-action:#245dcb;--bn-active:#15499c;--bn-ice:#f1f3f5;--bn-header:3.85rem}
+body[class^="pg-"]{--navheight:var(--bn-header);--section:clamp(3.85rem,6vw,7rem);--oh:clamp(1.96rem,3.1vw,3.3rem);--ow:clamp(1.02rem,1.21vw,1.27rem)}
+body #mast .mastline{max-width:none;width:100%;padding:0 clamp(1.15rem,3.34vw,4.5rem);color:var(--bn-ink)}
+body #mast .logo{color:#143551;font-size:clamp(1.05rem,1.34vw,1.38rem);gap:.4em;letter-spacing:-.04em;flex-shrink:0;line-height:1.15}
+body #mast .logo img{width:clamp(2.5rem,3.3vw,3.4rem);height:auto}
+body #mast .desk{font-size:clamp(.91rem,1.01vw,1.055rem);gap:clamp(.25rem,.69vw,1.55rem);font-weight:620;color:var(--bn-ink);letter-spacing:-.012em}
+#mast .desk-extra{padding:0;border:none;gap:.22rem}
+#mast .desk :is(.navtoggle,.desk-only,.desk-lang,.desk-search){min-height:2.24rem;padding:.42rem .88rem;border-radius:4px;transition:background .2s}
+#mast .desk :is(.desk-lang,.desk-search){padding:.5rem .55rem}
+#mast .desk :is(a,button):is(:hover,:focus-visible),#mast .desk button[aria-expanded=true]{background:var(--bn-ice);color:var(--bn-ink)}
+#mast .desk .desk-only[aria-current]{color:var(--bn-active)}
+#mast .navtoggle .icon{width:.8em;height:.8em;transform:none}
+#mast .navtoggle[aria-expanded=true] .icon{transform:rotate(180deg)}
+#mast .desk-drop{border:1px solid #e9ecf0;box-shadow:0 10px 25px #13233412;left:0;border-radius:4px;min-width:13.7rem}
+#mast .hamb span{font-size:.91rem;color:var(--bn-ink);padding:.49rem .96rem;line-height:1.22;background:#f2f3f5;border-radius:4px}
+#mast .hamb:hover span{background:#e7ebee}
+@media(min-width:1101px){
+ body #mast .mastline{display:grid;grid-template-columns:1fr auto 1fr}
+ body #mast .logo{justify-self:start}
+ #mast .desk{display:flex;grid-column:2}
+ #mast .desk-extra{position:absolute;right:clamp(1.15rem,3.34vw,4.5rem)}
+}
+@media(max-width:1100px){
+ :root{--bn-header:3.55rem}
+ body #mast .hamb{display:inline-flex}
+ body #mast .desk{display:none}
+}
+@media(max-width:600px){
+ :root{--bn-header:3.4rem}
+ body #mast .logo img{width:2.33rem}
+ body #mast .logo{font-size:1.02rem}
+ body #mast .mastline{padding-inline:1rem}
+ #mast .hamb span{font-size:.86rem;padding:.48rem .77rem}
+}
+@media(max-width:355px){
+ body #mast .logo img{width:2rem}
+ body #mast .logo{font-size:.95rem}
+ body #mast .mastline{padding-inline:.68rem}
+}
+body main .oc-banner:is(.oc-center,.mission-hero,.product-hero){
+ position:relative;min-height:0;aspect-ratio:auto;max-width:none;width:100%;display:flex;flex-direction:column;
+ padding:0;align-items:stretch;justify-content:center;background:#fff;color:var(--bn-ink)
+}
+body main .oc-banner:before,body main .oc-banner:after{content:none}
+body main .oc-banner .hero-text{
+ position:static;width:100%;margin:0 auto;max-width:72rem;order:-1;text-align:center;
+ padding:clamp(1.85rem,3.1vw,3.65rem) 5% clamp(1.6rem,2.5vw,3rem);font-size:clamp(1rem,1.29vw,1.32rem)
+}
+body main .oc-banner .hero-text h1{
+ margin:0;line-height:1.11;font-weight:690;letter-spacing:-.037em;font-size:clamp(2rem,3.64vw,4.14rem);color:var(--bn-ink)
+}
+body main .oc-banner .concept-flag{margin:0 0 .5rem;font-size:.9rem;color:#385268;line-height:1.28}
+body main .oc-banner .hero-text p{font-size:inherit;max-width:48em;margin:.7rem auto 0;line-height:1.5;color:var(--bn-copy);text-wrap:balance}
+body main .oc-banner .hero-link{margin:1.35rem 0 0;font-size:.96rem;background:var(--bn-action);color:#fff;min-width:13rem;padding:.68rem 1.6rem;border-radius:4px;border:none;justify-content:center}
+body main .oc-banner .hero-link:hover{background:var(--bn-active)}
+body main .oc-banner .hero-link:after{display:none}
+body main .oc-banner .hero-photo{
+ z-index:auto;position:static;inset:auto;display:block;width:100%;height:auto;aspect-ratio:2.78;object-fit:cover;object-position:50% 50%;transform:none
+}
+body main .product-hero .hero-photo{aspect-ratio:2.78;object-position:50% bottom}
+body main .fold-banner .hero-photo{object-position:72% 48%;aspect-ratio:2.44}
+body main .team-banner .hero-photo{object-position:50% 45%}
+body:lang(zh) main .oc-banner .hero-text h1{line-height:1.23;letter-spacing:0;font-weight:620}
+body[class^="pg-"] .oc h2{font-weight:665}
+body[class^="pg-"] .oc-foot .logo img{width:3.5rem}
+body[class^="pg-"] .oc-foot .logo{font-size:1.21rem}
+@media(max-width:920px){
+ body main .oc-banner .hero-photo{aspect-ratio:1.8}
+ body main .product-hero .hero-photo{aspect-ratio:1.9}
+ body main .oc-banner .hero-text{padding-block:2rem 1.75rem}
+}
+@media(max-width:600px){
+ body main .oc-banner .hero-photo{aspect-ratio:1.24}
+ body main .product-hero .hero-photo{aspect-ratio:1.52;object-position:21% center}
+ body main .oc-banner .hero-text h1{font-size:clamp(1.875rem,7vw,2.45rem)}
+ body main .oc-banner .hero-text{padding:1.4rem 1.1rem 1.5rem}
+ body main .oc-banner .hero-text p{font-size:.985rem}
+}

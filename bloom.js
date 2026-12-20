@@ -312,7 +312,7 @@
       document.addEventListener(key,e=>{if(!e.target.closest('.desk-unit'))showMenu(null)});
     }
     one('.desk-search').addEventListener('click',()=>{showMenu(null);one('.toggle-search').click()});
-    matchMedia('(max-width: 919px)').addEventListener('change',()=>{showMenu(null);closeNavigation()});
+    matchMedia('(max-width: 1100px)').addEventListener('change',()=>{showMenu(null);closeNavigation()});
     const start=byId('start-film');
     if(start){
       const v=one('.film video');

@@ -7,93 +7,188 @@
 <link rel="alternate" hreflang="en" href="index.html"><link rel="alternate" hreflang="zh-Hans" href="index-zh.html">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="manrope.woff2">
-<link rel="stylesheet" href="bloom.css?v=23669fc199"><script defer src="bloom.js?v=23669fc199"></script><style>/* First screen. Keep the mission, the vision and every value visible without a menu. */
-.pg-index .b-story {
-  position:relative; display:grid; align-items:center; isolation:isolate;
-  aspect-ratio:auto; min-height: min(44.45vw,792px); padding:clamp(34px,3.3vw,58px) min(3.47vw,62px);
-  color:#fff; background:#031d40;
+<link rel="stylesheet" href="bloom.css?v=0ca7f43716"><script defer src="bloom.js?v=0ca7f43716"></script><style>/* Bloom's upper sky is reserved for a title and two links. The product occupies the lower 63% of the panorama. */
+.pg-index{--ocw:min(90%,91rem);--b-gap:clamp(2.25rem,5.5vw,6.1rem);--b-ink:var(--bn-ink);--b-rule:var(--bn-faint);--b-teal:var(--bn-active)}
+body.pg-index .b-story{
+ --scene:max(100vw,54rem);--lake:calc(var(--scene) * .316);--trim:0px;--sky:clamp(9rem,11.85vw,20rem);
+ display:block;width:100%;max-width:none;color:var(--bn-ink);background:white;text-align:center
 }
-.b-story .hero-photo {object-position:70% 50%}
-.b-story:before {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:linear-gradient(90deg,rgba(1,16,39,.62),rgba(1,25,57,.38) 42%,transparent 62%)}
-.b-story .b-intro {width:54%;max-width:740px;position:relative;z-index:1}
-.b-story .b-line+.b-line{margin-top:clamp(19px,1.68vw,30px)}
-.b-story .b-label,body .b-story h2{
-  display:block; width:fit-content; margin:0; font:730 clamp(16px,1.2vw,21px)/1.3 var(--sans);
-  color:#9aebf8; text-decoration:none; letter-spacing:.015em;
+.b-sky{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(1.1rem,1.55vw,1.9rem);min-height:calc(var(--sky) + 1px);margin-bottom:-1px;padding:1rem 1rem .6rem;background:#aed7fb url("bloom-scene.webp") center calc(100% + var(--lake) - 1px)/var(--scene) auto no-repeat}
+.pg-index .b-sky h1{font-family:var(--sans);display:block;font-weight:680;letter-spacing:-.046em;line-height:1.09;margin:0;color:#101d2b;font-size:clamp(2rem,3.85vw,5.1rem);text-wrap:balance}
+.b-sky h1 br{display:none}
+.pg-index:lang(zh) .b-sky h1{font-weight:640;letter-spacing:0;line-height:1.18;text-indent:1em;font-size:clamp(2rem,3.45vw,4.65rem)}
+.b-actions{display:flex;justify-content:center;gap:.75rem;width:100%}
+.b-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:2.66rem;width:clamp(13.5rem,16vw,18.75rem);padding:.68rem .85rem;border-radius:4px;font-size:clamp(.92rem,1.03vw,1.13rem);font-weight:630;text-decoration:none;letter-spacing:0;line-height:1.28;transition:background .2s}
+.b-story .b-open{color:white;background:var(--bn-action)}
+.b-story .b-open:hover{background:var(--bn-active)}
+.b-story .b-team{color:var(--bn-ink);background:white}
+.b-story .b-team:hover{background:#edf3f7}
+.b-portrait{position:relative;margin:0;width:100%}
+.b-frame{display:flex;align-items:end;justify-content:center;width:100%;overflow:hidden;height:calc(var(--lake) - var(--trim));background:#c8e1f3}
+.b-frame img{display:block;width:var(--scene);flex:none;max-width:none;height:calc(var(--lake) - var(--trim));object-fit:cover;object-position:50% calc(100% + var(--trim))}
+.b-portrait figcaption{margin:.72rem auto 0;font-size:clamp(.825rem,.94vw,1.05rem);color:#535d67;font-weight:470;max-width:96%;line-height:1.45;text-wrap:balance}
+.b-portrait figcaption strong{font-weight:630;color:#343e49}
+.b-portrait figcaption span{padding-left:.82em;margin-left:.62em;border-left:1px solid #bec6ce}
+.b-story .b-principles{width:min(95%,96rem);margin-inline:auto;display:grid;grid-template-columns:1.025fr .985fr 1fr;align-items:stretch;padding:clamp(1.9rem,2.65vw,3.35rem) 0 clamp(3rem,4.35vw,5rem)}
+.b-principles>div{padding-inline:clamp(1rem,2.48vw,2.82rem);display:flex;align-items:center;justify-content:flex-start;flex-direction:column}
+.b-principles>div+div{border-left:1px solid #dce1e7}
+body.pg-index .b-principles h2{display:block;margin:0;line-height:1.18}
+.b-story .b-principles .b-label{display:block;text-decoration:none;font-weight:670;font-size:clamp(1.22rem,1.62vw,1.85rem);letter-spacing:-.028em;line-height:1.25;color:var(--bn-ink)}
+.b-story .b-principles p,.b-story .b-choices{margin:.78rem auto 0;font-size:clamp(.99rem,1.14vw,1.26rem);color:var(--bn-copy);line-height:1.56;text-wrap:balance}
+.b-story .b-principles p{max-width:29em}
+.b-story .b-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:26em;align-items:center;justify-content:center;gap:.33em .45em;font-weight:570}
+.b-story .b-choices a{color:#273d52;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;text-decoration-color:#a5b9c9;display:inline-flex;justify-content:center;align-items:center;min-height:1.9em}
+.b-story :is(.b-label,.b-choices a):is(:hover,:focus-visible){color:var(--bn-action);text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
+body.pg-index:lang(zh) .b-principles .b-label{letter-spacing:0}
+.b-story a:focus-visible{outline:3px solid #114591;outline-offset:4px}
+.pg-index .oc.stats{border-top:1px solid var(--b-rule);padding-block:clamp(3.6rem,5.4vw,6.2rem);color:var(--bn-ink)}
+.pg-index .oc.trio-panel{padding-block:clamp(3rem,5vw,5rem);border-top:1px solid var(--b-rule)}
+.pg-index .oc.trio-panel h2,.pg-index .work-shot h2,.pg-index .issue-shot h2,.pg-index .h-results h2{color:var(--b-ink);font-weight:670}
+.pg-index .oc.trio-panel p,.pg-index .oc.stats p,.pg-index .h-results p{color:var(--bn-copy)}
+.pg-index .line-icon{color:#216797}
+.pg-index .work-shot,.pg-index .issue-shot{background:white;color:var(--bn-copy);padding:0;min-height:0;margin-block:var(--section);line-height:1.55}
+.pg-index .oc.work-shot{position:relative;max-width:none;width:100%;display:flex;flex-direction:column-reverse;gap:clamp(1.4rem,2.7vw,3.2rem);text-align:center}
+.pg-index .work-shot>img{width:100%;height:auto;aspect-ratio:2.22;object-fit:cover;object-position:70% 94%}
+.pg-index .work-shot>div{width:90%;max-width:49em}
+.pg-index .work-shot p{max-width:43em;margin:1rem auto 0;text-wrap:balance}
+.pg-index .work-shot .plain-arrow,.pg-index .issue-shot .plain-arrow,.pg-index .h-results .plain-arrow{color:var(--b-teal);text-decoration:underline;text-underline-offset:.31em;font-weight:620}
+.pg-index .work-shot .plain-arrow:after,.pg-index .issue-shot .plain-arrow:after,.pg-index .h-results .plain-arrow:after{display:none}
+.pg-index .issue-shot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:var(--b-gap);border-bottom:1px solid var(--b-rule);padding:0 0 var(--section)}
+.pg-index .issue-shot img{display:block;width:100%;height:auto;aspect-ratio:2.16;object-fit:cover;object-position:55% 48%;margin-bottom:1.5em}
+.pg-index .issue-shot h2{font-size:clamp(1.95rem,2.75vw,3rem)}
+.pg-index .issue-shot .ocline{padding-left:.65rem}
+.pg-index .issue-shot .ocline li{border-left-width:1px;padding:0 0 2.35em 1.7em}
+.pg-index .issue-shot .ocline li:last-child{padding-bottom:0}
+.pg-index .ocline li:before{width:.74em;height:.74em;left:calc(-.37em - .5px);background:#216797;top:.45em;border-radius:50%}
+.pg-index .ocline li b{font:630 1.43em/1.1 var(--sans);color:#216797}
+.pg-index .ocline li h3{color:var(--b-ink)}
+.pg-index .issue-shot p{font-size:clamp(1rem,1.21vw,1.32rem)}
+.pg-index .issue-shot .small-links a{font-size:1rem}
+.pg-index .wide-pitch{background:#081f33}
+.pg-index .wide-pitch .pill-white{border-radius:4px}
+
+@media(max-width:1180px){
+ .b-story .b-principles{width:96%;grid-template-columns:1.04fr .96fr 1fr}
+ .b-principles>div{padding-inline:1.56vw}
+ .b-story .b-principles p,.b-story .b-choices{font-size:.967rem}
 }
-.b-story .b-label:hover,.b-story .b-choices a:hover,.b-story .b-team:hover{
-  text-decoration:underline;text-underline-offset:4px;color:#fff}
-.b-story h1{font-size:clamp(32px,3.9vw,68px);margin:clamp(8px,.68vw,13px) 0 0;
-  line-height:1.085;font-weight:790;letter-spacing:-.04em;color:#fff}
-html:lang(zh) .b-story h1{font-size:clamp(36px,3.9vw,70px);line-height:1.16;letter-spacing:.002em}
-.b-story .b-intro p,.b-choices{font-size:clamp(16px,1.31vw,22px);font-weight:480;line-height:1.48;
- color:#f1f7ff;letter-spacing:0;max-width:29em;margin:6px 0 0;text-wrap:pretty}
-.b-story #mission p{margin-top:clamp(11px,1vw,19px)}
-.b-story .b-choices{display:flex;align-items:center;flex-wrap:wrap;max-width:none;row-gap:0;margin-top:4px;
-  font-size:clamp(15px,1.24vw,21px)}
-.b-story .b-choices a{display:inline-flex;text-decoration:none;align-items:center;
- color:inherit;padding-block:2px;min-height:26px;position:relative}
-.b-story .b-choices a+a:before{content:"";width:3px;height:3px;border-radius:50%;margin:0 .55em;background:#82dae6}
-.b-story .b-actions{margin-top:clamp(20px,1.95vw,36px);display:flex;align-items:center;gap:clamp(18px,1.9vw,34px);
-  flex-wrap:wrap;font-size:clamp(16px,1.21vw,20px);line-height:1.3;font-weight:700}
-.b-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none}
-.b-open{color:#073451;background:#fff;border-radius:30px;padding:.77em 1.36em}
-.b-open:hover{background:#b4f0f8}
-.b-team{color:#fff;text-decoration-color:#bde5f4}
-.b-intro a:focus-visible {outline:2px solid #fff;outline-offset:4px}
-.b-story .b-status{position:absolute;inset:auto min(2.5vw,39px) min(2vw,34px) auto;z-index:2;
- color:white;font-size:clamp(13px,1.04vw,18px);font-weight:580;letter-spacing:.005em;
- text-shadow:0 1px 5px #012443,0 2px 12px #001831;line-height:1.3}
-.b-story:after{content:"";position:absolute;z-index:-1;inset:auto 0 0 auto;width:43%;height:18%;
- background:linear-gradient(0deg,#021a37bc,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%)}
-@media(min-width:741px) and (max-width:1120px){
- .b-story .b-intro{width:53%}
- .b-story .b-choices{max-width:22em}
- .b-story .b-choices a:nth-child(4):before{display:none}
- .b-story .b-choices{display:grid;grid-template-columns:repeat(3,max-content);column-gap:1em}
- .b-story .b-choices a+a:before{display:none}
- :lang(zh) .b-story .b-choices{display:flex;column-gap:0.85em}
- .b-story .hero-photo{object-position:66% 50%}
- .b-story:before {background:linear-gradient(90deg,#021632dc,#021e4173 46%,transparent 60%)}
- .b-story .b-status{max-width:35%;text-align:right}
+@media(min-width:960px) and (min-aspect-ratio:17/10){
+ :root{--bn-header:3.5rem}
+ body.pg-index .b-story{--sky:clamp(8rem,10vw,18rem);--trim:min(1.48vw,1.42rem)}
+ .b-sky{gap:1rem;padding:.77rem 1rem .55rem}
+ .pg-index .b-sky h1{font-size:clamp(2rem,3.4vw,4.5rem)}
+ .b-actions a{min-height:2.51rem}
+ .b-portrait figcaption{margin-top:.48rem}
+ .b-story .b-principles{padding-top:clamp(.91rem,1.22vw,1.9rem)}
+ .b-story .b-principles p,.b-story .b-choices{margin-top:.43rem;line-height:1.46}
 }
-@media(min-width:741px) and (max-width:900px){
- .b-story .hero-photo{object-position:62% 50%}
- .b-story .b-intro {width:53%}
- .b-story .b-line+.b-line{margin-top:15px}
- .b-story .b-actions{gap:13px;font-size:15px}
- .b-story .b-open{padding:.7em 1.07em}
+@media(max-width:958px){
+ body.pg-index .b-story{--scene:max(100vw,60rem);--sky:9.4rem}
+ .b-story .b-principles{width:94%;grid-template-columns:1fr 1fr;row-gap:1.85rem}
+ .b-story .b-principles>div{padding-inline:2.55vw}
+ .b-story .b-principles #values{grid-column:1/-1;border:none}
+ .b-story .b-choices{grid-template-columns:repeat(6,1fr);max-width:44em}
+ .pg-index .oc.work-shot>img{aspect-ratio:1.96}
 }
 @media(max-width:740px){
- .pg-index .b-story{display:flex;flex-direction:column;align-items:stretch;
-  background:#031b39;min-height:0;padding:0}
- .b-story .b-intro{order:0;background:linear-gradient(110deg,#02152f,#082e57);width:100%;
-  padding:26px clamp(19px,5.5vw,32px) 17px}
- .b-story .b-line+.b-line{margin-top:17px}
- .b-story h1,html:lang(zh) .b-story h1{font-size:clamp(27px,7.5vw,42px);margin-top:8px}
- .b-story .b-intro p{max-width:34em;margin-top:5px}
- .b-story #mission p{margin-top:10px}
- .b-story .b-choices{display:grid;grid-template-columns:repeat(3,auto);width:fit-content;
-  column-gap:clamp(12px,3.7vw,24px);row-gap:1px;margin-top:5px;font-size:16px}
- .b-story .b-choices a+a:before{display:none}
- :lang(zh) .b-story .b-choices{display:flex;gap:3px min(3vw,19px)}
- .b-story .b-actions{gap:16px; margin-top:16px;font-size:15px}
- .b-story .b-open{padding:10px 16px}
- .pg-index .b-story .hero-photo{position:relative;order:1;width:100%;height:auto;aspect-ratio:1.57;
-  object-fit:cover;object-position:81% 50%;z-index:0;display:block}
- .b-story .b-status{bottom:14px;right:16px;font-size:12px}
- .b-story:after{width:100%;height:72px;z-index:1;pointer-events:none;mask-image:none}
+ body.pg-index .b-story{--scene:56rem;--sky:9.75rem}
+ .b-sky{padding:1.05rem .975rem .65rem;gap:1rem}
+ .pg-index .b-sky h1{font-size:clamp(1.84rem,6.36vw,2.35rem)}
+ .pg-index:lang(zh) .b-sky h1{font-size:clamp(1.82rem,6.07vw,2.3rem);text-indent:0}
+ .b-sky h1 br{display:block}
+ .b-story .b-actions{gap:.62rem}
+ .b-story .b-actions a{font-size:.918rem;padding:.5rem .4rem}
+ .b-portrait figcaption{font-size:.805rem;max-width:96%;margin-top:.6rem}
+ .b-portrait figcaption span{display:block;padding:0;margin:.1rem 0 0;border:0}
+ .b-story .b-principles{display:block;width:90%;padding-block:1.72rem 2.9rem}
+ .b-story .b-principles>div{padding:0}
+ .b-story .b-principles>div+div{margin-top:1.52rem;border:none}
+ .b-story .b-principles .b-label{font-size:1.27rem}
+ .b-story .b-principles p,.b-story .b-choices{font-size:.992rem;margin-top:.47rem;line-height:1.5}
+ .b-story .b-principles p{max-width:29em}
+ .b-story .b-choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:.07rem .26rem;max-width:22rem}
+ .b-story .b-choices a{min-height:2.16rem}
 }
-@media(max-width:374px){
- .pg-index .b-story .b-intro{padding:22px 16px 14px}
- .b-story .b-actions{gap:12px;font-size:14px}
- .b-story .b-open{padding-inline:12px}
- .b-story .b-choices{column-gap:12px;font-size:15px}
- :lang(zh) .b-story .b-choices{gap:1px 9px}
+@media(max-width:519px){
+ body.pg-index .b-story{--scene:clamp(51rem,98svh,63rem);--sky:clamp(9rem,17svh,11.1rem)}
+ .b-story .b-actions{display:grid;grid-template-columns:minmax(0,1.43fr) minmax(0,1fr);max-width:25rem}
+ .pg-index:lang(zh) .b-actions{grid-template-columns:1fr 1fr}
+ .pg-index .b-sky h1{font-size:clamp(1.66rem,8.1vw,2.4rem)}
+ .pg-index:lang(zh) .b-sky h1{font-size:clamp(1.7rem,7.8vw,2.29rem)}
+ .b-story .b-actions a{width:100%;font-size:clamp(.81rem,3.58vw,.958rem);padding-inline:.18rem}
+ .b-sky{padding:.88rem .98rem .5rem;gap:.87rem}
+ .b-story .b-principles{padding-top:1.32rem}
+ .b-story .b-principles>div+div{margin-top:1.17rem}
+ .b-story .b-principles p,.b-story .b-choices{font-size:.96rem;margin-top:.36rem;line-height:1.47}
+ .b-story .b-principles .b-label{font-size:1.184rem}
 }
-@media(prefers-reduced-motion:reduce){.b-story *{transition:none}}
+@media(max-width:519px) and (max-height:770px){
+ body.pg-index .b-story{--scene:46rem;--sky:8.42rem}
+ .b-sky{gap:.65rem;padding:.75rem .88rem .455rem}
+ .pg-index .b-sky h1{font-size:clamp(1.61rem,7.73vw,2.01rem)}
+ .pg-index:lang(zh) .b-sky h1{font-size:1.73rem}
+ .b-story .b-principles{padding-top:1.1rem}
+ .b-story .b-principles>div+div{margin-top:.94rem}
+ .b-story .b-principles p,.b-story .b-choices{font-size:.918rem;margin-top:.29rem}
+ .b-story .b-choices a{min-height:1.86rem}
+}
+@media(max-width:370px){
+ .b-story .b-actions a{font-size:.78rem}
+ .b-story .b-portrait figcaption{font-size:.747rem}
+ .b-story .b-principles .b-choices{font-size:.87rem}
+}
+@media(max-width:740px){
+ .pg-index .oc.work-shot>img{aspect-ratio:1.32;object-position:right center}
+ .pg-index .issue-shot{grid-template-columns:1fr;gap:2.2rem}
+ .pg-index .issue-shot .ocline li{padding-bottom:1.6rem}
+ .pg-index .issue-shot img{aspect-ratio:1.75}
+}
 
+@media(min-width:960px) and (max-width:1320px) and (min-aspect-ratio:1.55) and (max-aspect-ratio:1.699){
+ body.pg-index .b-story{--sky:clamp(8.7rem,11vw,9rem);--trim:1vw}
+ .b-story .b-principles{padding-top:1.4rem}
+}
+@media(min-width:520px) and (max-width:740px) and (max-height:890px){
+ body.pg-index .b-story{--scene:53.5rem;--sky:9.7rem}
+ .b-story .b-principles{display:grid;width:95%;row-gap:1.15rem;padding-top:1.3rem}
+ .b-story .b-principles>div{padding:0 .7rem}
+ .b-story .b-principles>div+div{margin-top:0}
+ .b-story .b-principles>#vision{border-left:1px solid var(--bn-faint)}
+ .b-story .b-principles p{font-size:.944rem}
+}
+@media(min-width:340px) and (max-width:519px) and (max-height:830px){
+ body.pg-index .b-story{--scene:46rem;--sky:8.55rem;--trim:.6rem}
+ .pg-index .b-sky h1{font-size:min(7.91vw,1.97rem)}
+ .b-sky{gap:.68rem;padding-block:.71rem .47rem}
+ .b-story .b-principles{width:92%;padding-top:.91rem}
+ .b-story .b-principles>div+div{margin-top:.94rem}
+ .b-story .b-principles p{font-size:.94rem;line-height:1.39}
+ .b-story .b-choices a{min-height:1.9rem}
+}
+@media(max-width:519px) and (max-height:737px){
+ body.pg-index .b-story{--scene:43.5rem;--sky:7.9rem;--trim:.68rem}
+ .b-sky{padding:.52rem .75rem .35rem;gap:.6rem}
+ .pg-index .b-sky h1{font-size:min(7.55vw,1.85rem)}
+ .b-story .b-principles {width:93%;padding-top:.88rem}
+ .b-story .b-principles p{font-size:.922rem}
+ .b-story .b-principles .b-label{font-size:1.08rem}
+ .b-story .b-principles>div+div{margin-top:.83rem}
+ .b-portrait figcaption{margin:.46rem auto 0}
+}
+@media(max-width:958px) and (min-width:741px){
+ .pg-index .oc.work-shot>img{aspect-ratio:1.96;object-position:75% 90%}
+}
+
+/* Break the two Chinese sentences at a phrase boundary when there is room. */
+.b-story .b-break{display:none}
+@media(min-width:1260px),(min-width:816px) and (max-width:958px),(min-width:362px) and (max-width:519px){
+ .b-story .b-break{display:block}
+ .b-story .b-principles p{text-wrap:pretty}
+}
+@media(min-width:520px) and (max-width:740px) and (max-height:805px){
+ body.pg-index .b-story{--trim:.84rem;--sky:9.18rem}
+ .b-story .b-principles{row-gap:.88rem;padding-top:1.1rem}
+}
 </style>
 <link rel="stylesheet" href="bloom-films.css"><script defer src="bloom-films.js"></script>
 </head><body id="top" class="pg-index">
@@ -105,16 +200,19 @@ html:lang(zh) .b-story h1{font-size:clamp(36px,3.9vw,70px);line-height:1.16;lett
  <div class="drawer-tools"><div class="locales" role="group" aria-label="Language"><svg class="icon" focusable="false" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 12h18M4.5 6.5q7.5 4 15 0M4.5 17.5q7.5-4 15 0"/></svg><span lang="en" aria-current="true">English</span><a href="index-zh.html" class="lang" lang="zh-Hans" hreflang="zh-Hans">中文</a></div>
  <button type="button" class="drawer-close" aria-label="Close menu" autofocus><svg class="icon" focusable="false" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div>
  <nav id="primary" aria-label="Main"><div class="navunit"><a href="index.html" class="navlink" aria-current="page">Home</a></div><div class="navunit"><button type="button" class="navlink expand" aria-label="Our Technology" aria-controls="menu1" aria-expanded="false"><span>Our Technology</span><svg class="icon" focusable="false" aria-hidden="true" viewBox="0 0 24 24"><path d="m5.5 9 6.5 6.5L18.5 9"/></svg></button><div id="menu1" class="drop" hidden><a href="wand.html">The Electric Wand</a><a href="materials.html">Nanofiber Coating</a><a href="concept.html">Folding Head</a></div></div><div class="navunit"><button type="button" class="navlink expand" aria-label="About Us" aria-controls="menu2" aria-expanded="false"><span>About Us</span><svg class="icon" focusable="false" aria-hidden="true" viewBox="0 0 24 24"><path d="m5.5 9 6.5 6.5L18.5 9"/></svg></button><div id="menu2" class="drop" hidden><a href="mission.html">Mission, Vision &amp; Values</a><a href="story.html">Our Team</a></div></div><div class="navunit"><a href="contact.html" class="navlink">Contact Us</a></div><div class="supplement"><a href="science.html">Research</a><a href="responsibility.html">Safety &amp; Waste</a><a href="campus.html">Campus Plan</a><a href="newsroom.html">Library</a><a href="answers.html">FAQ</a></div></nav>
- <button type="button" class="toggle-search" aria-label="Search the site" aria-haspopup="dialog" aria-controls="finder"><svg class="icon" focusable="false" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.2 5.2"/></svg>Search</button></div></dialog><main id="main"><section class="oc-banner oc home-hero b-story" id="purpose" aria-label="Mission, Vision and Values">
- <img src="electric.webp" class="hero-photo" fetchpriority="high" width="1817" height="866" alt="Electric wand concept with a motorized handle and two tiers of folding petals in an open bottle.">
- <div class="b-intro">
- <div class="b-line" id="mission"><a href="mission.html#mission" class="b-label">Our Mission</a><h1>Fewer microplastics<br>in bottled water.</h1><p>We’re two students designing an electric wand to lift plastic particles out of bottled water between classes.</p></div>
- <div class="b-line" id="vision"><h2><a href="mission.html#vision" class="b-label">Our Vision</a></h2><p>We want anyone, anywhere, to be able to remove particles without needing a special bottle.</p></div>
- <div class="b-line" id="values"><h2><a href="mission.html#values" class="b-label">Our Values</a></h2><div class="b-choices"><a href="mission.html#reliability">Reliability</a><a href="mission.html#ingenuity">Ingenuity</a><a href="mission.html#precision">Precision</a><a href="mission.html#integrity">Integrity</a><a href="mission.html#drive">Drive</a><a href="mission.html#resilience">Resilience</a></div></div>
- <div class="b-actions"><a href="#explode" class="b-open" id="discover-wand">Explore the electric wand</a><a href="story.html#purpose" class="b-team">Our story</a></div>
+ <button type="button" class="toggle-search" aria-label="Search the site" aria-haspopup="dialog" aria-controls="finder"><svg class="icon" focusable="false" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.2 5.2"/></svg>Search</button></div></dialog><main id="main"><section class="oc b-story" id="purpose" aria-label="Mission, Vision and Values">
+ <div class="b-sky"><h1>Fewer microplastics <br>in bottled water.</h1><div class="b-actions"><a href="#explode" class="b-open" id="discover-wand">Explore the electric wand</a><a href="story.html#purpose" class="b-team">Our story</a></div></div>
+ <figure class="b-portrait">
+ <div class="b-frame">
+ <img src="bloom-scene.webp" width="1774" height="887" fetchpriority="high" alt="Bloom design concept. A white powered handle turns a shaft with two tiers of folding nanofiber petals in a water bottle.">
  </div>
- <div class="b-status">Bloom Electric Wand · Design concept</div>
- </section><section class="oc stats" aria-label="Design targets"><a href="concept.html#testing"><svg class="line-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M25 8h14v8H25zM27 16v6c0 6-8 5-8 15v14q0 5 5 5h16q5 0 5-5V37c0-10-8-9-8-15v-6"/><path d="M19 38q5-4 13-1t13-1M24 45h16m-16 5h16"/></svg><strong>500 <span>mL</span></strong><p>Bottle size we are designing for</p></a><a href="concept.html#motion"><svg class="line-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="32" cy="35" r="19"/><path d="M32 16V9m-6 0h12m11 14 5-5m-7-3 10 10M32 23v12l8 5M20 34h-2m28 0h-2m-12 12v2"/></svg><strong>3 <span>min</span></strong><p>Planned stirring time</p></a><a href="wand.html#features"><svg class="line-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M32 8v48M11 33q18 3 21-14 3 17 21 14-9 10-21 2-12 8-21-2ZM13 47q16 3 19-10 3 13 19 10-6 9-19 4-13 5-19-4Z"/><rect x="27" y="13" width="10" height="6" rx="2"/></svg><strong>2 <span>tiers</span></strong><p>Folding petals on one head</p></a></section><section class="oc trio-panel" id="value"><h2>Unique Value</h2><div><article><svg class="line-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 23h26v21H20zM25 19v4m16-4v4M20 28h-4v11h4M46 29h5v9h-5m6-4h7M25 44l-3 4m19-4 3 4M22 48h22"/><path d="m34 26-5 8h7l-4 7"/></svg><h3><a href="wand.html#drive">Motor-driven stirring</a></h3><p>Hold the handle still. A small motor would turn the shaft so you wouldn’t need to stir by hand.</p></article><article><svg class="line-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M32 8v48M12 14h40m-37 0v10m34-10v10M26 26h12v6H26zM27 32Q24 46 8 47q12 12 24-1 12 13 24 1-16-1-19-15M6 32h11l-4-5m4 5-4 5m45-5H47l4-5m-4 5 4 5"/></svg><h3><a href="concept.html#motion">A head that folds</a></h3><p>The petals would open below the narrow neck, then fold in again to avoid scraping the rim on the way out.</p></article><article><svg class="line-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><g transform="rotate(33 32 32)"><rect x="24" y="4" width="16" height="25" rx="6"/><path d="M24 24h16M32 14v4m0 22v20m-5-20h10M20 35H10m34 0h10M15 30l5 5-5 5m34-10-5 5 5 5M28 29v2h8v-2"/></g></svg><h3><a href="responsibility.html#waste">One handle to keep</a></h3><p>The motor stays in the handle. A fresh head would snap on for each bottle, leaving the original opening free to drink or pour.</p></article></div></section><div class="oc bloom-films" id="capture" role="region" aria-label="Electric wand films">
+ <figcaption><strong>Bloom Electric Wand · Design concept</strong> <span>Only the hand-stirred prototype has been tested.</span></figcaption>
+ </figure>
+ <div class="b-principles">
+ <div id="mission"><h2><a href="mission.html#mission" class="b-label">Our Mission</a></h2><p>We’re two students designing an electric wand to lift plastic particles out of bottled water between classes.</p></div>
+ <div id="vision"><h2><a href="mission.html#vision" class="b-label">Our Vision</a></h2><p>We want anyone, anywhere, to be able to remove particles without needing a special bottle.</p></div>
+ <div id="values"><h2><a href="mission.html#values" class="b-label">Our Values</a></h2><div class="b-choices"><a href="mission.html#reliability">Reliability</a><a href="mission.html#ingenuity">Ingenuity</a><a href="mission.html#precision">Precision</a><a href="mission.html#integrity">Integrity</a><a href="mission.html#drive">Drive</a><a href="mission.html#resilience">Resilience</a></div></div>
+ </div></section><section class="oc stats" aria-label="Design targets"><a href="concept.html#testing"><svg class="line-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M25 8h14v8H25zM27 16v6c0 6-8 5-8 15v14q0 5 5 5h16q5 0 5-5V37c0-10-8-9-8-15v-6"/><path d="M19 38q5-4 13-1t13-1M24 45h16m-16 5h16"/></svg><strong>500 <span>mL</span></strong><p>Bottle size we are designing for</p></a><a href="concept.html#motion"><svg class="line-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="32" cy="35" r="19"/><path d="M32 16V9m-6 0h12m11 14 5-5m-7-3 10 10M32 23v12l8 5M20 34h-2m28 0h-2m-12 12v2"/></svg><strong>3 <span>min</span></strong><p>Planned stirring time</p></a><a href="wand.html#features"><svg class="line-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M32 8v48M11 33q18 3 21-14 3 17 21 14-9 10-21 2-12 8-21-2ZM13 47q16 3 19-10 3 13 19 10-6 9-19 4-13 5-19-4Z"/><rect x="27" y="13" width="10" height="6" rx="2"/></svg><strong>2 <span>tiers</span></strong><p>Folding petals on one head</p></a></section><section class="oc trio-panel" id="value"><h2>Unique Value</h2><div><article><svg class="line-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 23h26v21H20zM25 19v4m16-4v4M20 28h-4v11h4M46 29h5v9h-5m6-4h7M25 44l-3 4m19-4 3 4M22 48h22"/><path d="m34 26-5 8h7l-4 7"/></svg><h3><a href="wand.html#drive">Motor-driven stirring</a></h3><p>Hold the handle still. A small motor would turn the shaft so you wouldn’t need to stir by hand.</p></article><article><svg class="line-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M32 8v48M12 14h40m-37 0v10m34-10v10M26 26h12v6H26zM27 32Q24 46 8 47q12 12 24-1 12 13 24 1-16-1-19-15M6 32h11l-4-5m4 5-4 5m45-5H47l4-5m-4 5 4 5"/></svg><h3><a href="concept.html#motion">A head that folds</a></h3><p>The petals would open below the narrow neck, then fold in again to avoid scraping the rim on the way out.</p></article><article><svg class="line-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><g transform="rotate(33 32 32)"><rect x="24" y="4" width="16" height="25" rx="6"/><path d="M24 24h16M32 14v4m0 22v20m-5-20h10M20 35H10m34 0h10M15 30l5 5-5 5m34-10-5 5 5 5M28 29v2h8v-2"/></g></svg><h3><a href="responsibility.html#waste">One handle to keep</a></h3><p>The motor stays in the handle. A fresh head would snap on for each bottle, leaving the original opening free to drink or pour.</p></article></div></section><div class="oc bloom-films" id="capture" role="region" aria-label="Electric wand films">
  <div class="movie-nav">
   <a href="#capture" aria-controls="capture-view"><span>From bottle to fiber</span><time datetime="PT32S">0:32</time></a>
   <a href="#film" aria-controls="film"><span>Inside the electric wand</span><time datetime="PT18S">0:18</time></a>
@@ -130,7 +228,7 @@ html:lang(zh) .b-story h1{font-size:clamp(36px,3.9vw,70px);line-height:1.16;lett
  <track kind="captions" src="motor-en.vtt" srclang="en" label="English" default><track kind="captions" src="motor-zh.vtt" srclang="zh" label="中文" ></video>
  <button id="start-film" type="button" aria-label="Play the electric wand demonstration"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="m23 16 22 14-22 14z" fill="currentColor"/></svg></button></div>
  <div class="frame-caption"><b>Inside the electric wand</b><span>18-second design animation. The beaker trials used a hand-stirred prototype.</span></div></section>
-</div><section class="oc work-shot" id="work"><div><h2>How We Work</h2><p>We coated nanofibers to catch particles, stirred by hand and compared microscope images. Next we’ll test whether the folding head can carry the particles back through the bottle neck.</p><a href="materials.html" class="plain-arrow">Explore the coating</a></div></section><section class="oc issue-shot" id="issue"><div><h2>Today’s Issue</h2><p>A student opens a bottle on the bus, then twists the cap again between classes. Each turn rubs plastic against plastic. Even water filtered at the plant can pick up particles later.</p>
+</div><section class="oc work-shot" id="work"><img src="bloom.webp" loading="lazy" width="1774" height="887" alt="A close look at the two tiers of folding petals in the proposed design."><div><h2>How We Work</h2><p>We coated nanofibers to catch particles, stirred by hand and compared microscope images. Next we’ll test whether the folding head can carry the particles back through the bottle neck.</p><a href="materials.html" class="plain-arrow">Explore the coating</a></div></section><section class="oc issue-shot" id="issue"><div><img src="cap.webp" loading="lazy" width="1536" height="1024" alt="A blue cap lifted from the threaded neck of a bottle."><h2>Today’s Issue</h2><p>A student opens a bottle on the bus, then twists the cap again between classes. Each turn rubs plastic against plastic. Even water filtered at the plant can pick up particles later.</p>
  <p>A refill station offers fresh water. A filter cap stays on the bottle. Could a removable wand work with the water you already have?</p>
  <p>Our beaker test cannot tell us how many of the particles in those studies Bloom would collect.</p>
  <div class="small-links"><a href="references.pdf" class="plain-arrow" target="_blank" rel="noopener noreferrer">Research sources</a><a href="campus.html#options" class="plain-arrow">Compare the options</a></div></div>
