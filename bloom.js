@@ -4,34 +4,61 @@
   const byId=id=>document.getElementById(id), all=q=>Array.from(document.querySelectorAll(q));
   const one=q=>document.querySelector(q),zh=document.documentElement.lang.startsWith('zh'),tr=(en,cn)=>zh?cn:en;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const phone=matchMedia('(max-width:61.9rem)');
-  const primary=byId('primary'),hamb=one('.hamb'),units=all('.navunit').filter(u=>u.querySelector('.expand'));
-  let closeTimer;
-  const expand=(u,open)=>{
-    u.querySelector('.drop').hidden=!open;
-    u.querySelector('.expand').setAttribute('aria-expanded',String(open));
-  };
-  function openMenu(u) {clearTimeout(closeTimer);units.forEach(v=>expand(v,u===v));}
-  function mobile(open){primary.classList.toggle('flat',open);hamb.setAttribute('aria-expanded',String(open));openMenu(null);}
-  for(const u of units){
-    u.querySelector('.expand').addEventListener('click',()=>openMenu(u.querySelector('.drop').hidden?u:null));
-    u.addEventListener('pointerenter',e=>{if(!phone.matches&&e.pointerType==='mouse'){clearTimeout(closeTimer); closeTimer=setTimeout(()=>openMenu(u),180);}});
-    u.addEventListener('pointerleave',()=>{if(!phone.matches){clearTimeout(closeTimer);closeTimer=setTimeout(()=>openMenu(null),180);}});
-    u.addEventListener('focusout',e=>{if(e.relatedTarget&&!u.contains(e.relatedTarget))expand(u,false);});
-    u.addEventListener('keydown',e=>{if(e.key==='ArrowDown'&&!e.target.closest('.drop')){e.preventDefault();openMenu(u);u.querySelector('.drop a').focus();}});
+  const primary=byId('primary'),panel=byId('site-menu'),hamb=one('.hamb');
+  const toggles=all('.expand[aria-controls]');
+  function expandOnly(owner){
+    for(const button of toggles){
+      const expanded=owner===button;
+      const group=byId(button.getAttribute('aria-controls'));
+      group.hidden=!expanded;
+      button.setAttribute('aria-expanded',String(expanded));
+    }
   }
-  hamb.addEventListener('click',()=>mobile(!primary.classList.contains('flat')));
-  primary.addEventListener('click',e=>{if(e.target.closest('a'))mobile(false);});
-  document.addEventListener('click',e=>{if(!byId('mast').contains(e.target))mobile(false);});
-  document.addEventListener('keydown',e=>{
-    if(e.key!=='Escape')return;
-    const u=units.find(u=>!u.querySelector('.drop').hidden);
-    if(u){openMenu(null);u.querySelector('.expand').focus();}
-    else if(primary.classList.contains('flat')){mobile(false);hamb.focus();}
+  for(const button of toggles){
+    button.addEventListener('click',()=>{
+      expandOnly(button.getAttribute('aria-expanded')==='true'?null:button);
+    });
+    button.addEventListener('keydown',event=>{
+      if(event.key!=='ArrowDown')return;
+      event.preventDefault();
+      expandOnly(button);
+      byId(button.getAttribute('aria-controls')).querySelector('a').focus();
+    });
+  }
+  function closeNavigation(){
+    if(panel.open)panel.close();
+    hamb.setAttribute('aria-expanded','false');
+  }
+  hamb.addEventListener('click',()=>{
+    if(panel.open)return;
+    expandOnly(null);
+    hamb.setAttribute('aria-expanded','true');
+    panel.showModal();
+    panel.scrollTop=0;
   });
-  phone.addEventListener('change',()=>mobile(false));
-  function preserveAnchor(){const l=one('.lang');l.setAttribute('href',l.getAttribute('href').split('#')[0]+location.hash);}
-  preserveAnchor();window.addEventListener('hashchange',preserveAnchor);
+  one('.drawer-close').addEventListener('click',closeNavigation);
+  panel.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&!event.isComposing){
+      event.preventDefault();
+      closeNavigation();
+      hamb.focus({preventScroll:true});
+    }
+  });
+  panel.addEventListener('close',()=>{
+    if(panel.open)return;
+    expandOnly(null);
+    hamb.setAttribute('aria-expanded','false');
+  });
+  panel.addEventListener('click',e=>{
+    if(e.target.closest('a')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey)closeNavigation();
+  });
+  function preserveAnchor(){
+    const lang=one('.lang');
+    lang.setAttribute('href',lang.getAttribute('href').split('#')[0]+location.hash);
+  }
+  preserveAnchor();
+  window.addEventListener('hashchange',preserveAnchor);
+  window.addEventListener('pageshow',()=>{closeNavigation();preserveAnchor();});
 
   const norm=v=>v.toLowerCase().replace(/[’'?!？。]/g,'').trim();
   const keys=JSON.parse(byId('data').textContent);
@@ -45,7 +72,7 @@
     }
     byId('match-title').textContent=!v?tr('Popular questions','常见问题'):found.length?tr(found.length+' result'+(found.length>1?'s':''),'找到 '+found.length+' 项'):tr('No results. Search for “wand”, “test” or “bottle”.','暂无匹配项。试试“滤棒”、“实验”或“瓶”。');
   }
-  one('.toggle-search').addEventListener('click',()=>{mobile(false);input.value='';displayResults();finder.showModal();input.focus();});
+  one('.toggle-search').addEventListener('click',()=>{closeNavigation();input.value='';displayResults();finder.showModal();input.focus();});
   one('.hide-search').addEventListener('click',()=>finder.close());
   input.addEventListener('input',displayResults);
   result.addEventListener('click',e=>{if(e.target.closest('a')){finder.close();if(byId('filterfaq')){byId('filterfaq').value='';byId('filterfaq').dispatchEvent(new Event('input'));}}});
