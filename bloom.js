@@ -53,7 +53,7 @@
     if(e.target.closest('a')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey)closeNavigation();
   });
   function preserveAnchor(){
-    const lang=one('.lang');
+    for(const lang of all('.lang,.desk-lang'))
     lang.setAttribute('href',lang.getAttribute('href').split('#')[0]+location.hash);
   }
   preserveAnchor();
@@ -282,6 +282,130 @@
     trip.addEventListener('input',compareTime);compareTime();
   }
 
+
+  /* Two native disclosure menus on wide screens. Reuse the accessible language selector and search. */
+  {
+    const desk=one('.desk'),tog=all('.navtoggle');
+    const showMenu=owner=>{
+      for(const b of tog){
+        const selected=b===owner;
+        b.setAttribute('aria-expanded',String(selected));
+        byId(b.getAttribute('aria-controls')).hidden=!selected;
+      }
+    };
+    for(const b of tog){
+      b.addEventListener('click',()=>showMenu(b.getAttribute('aria-expanded')==='true'?null:b));
+      b.addEventListener('keydown',e=>{
+        if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+        e.preventDefault();showMenu(b);
+        const a=byId(b.getAttribute('aria-controls')).querySelectorAll('a');
+        a[e.key==='ArrowDown'?0:a.length-1].focus();
+      });
+    }
+    desk.addEventListener('keydown',e=>{
+      const current=e.target.closest('.desk-unit');
+      if(current&&e.key==='Escape'){
+        e.preventDefault();showMenu(null);current.querySelector('button').focus();
+      }
+    });
+    for(const key of ['pointerdown','focusin']){
+      document.addEventListener(key,e=>{if(!e.target.closest('.desk-unit'))showMenu(null)});
+    }
+    one('.desk-search').addEventListener('click',()=>{showMenu(null);one('.toggle-search').click()});
+    matchMedia('(max-width: 919px)').addEventListener('change',()=>{showMenu(null);closeNavigation()});
+    const start=byId('start-film');
+    if(start){
+      const v=one('.film video');
+      v.addEventListener('play',()=>{start.hidden=true});
+      v.addEventListener('ended',()=>{start.hidden=false});
+      start.addEventListener('click',()=>{v.play().then(()=>v.focus({preventScroll:true})).catch(()=>{start.hidden=true;v.controls=true;v.focus({preventScroll:true})})});
+    }
+  }
+  /* All the pieces are projected from one camera. The same scalar drives the pieces,
+     the thumb, the keyboard value and the hit areas for the callouts. */
+  if(byId('xp-control')){
+    const xp=one('.explorer'),rail=xp.querySelector('.xp-rail'),b=byId('xp-control');
+    const markers=xp.querySelector('.xp-pins'),items=all('.xp-item');
+    const clamp=n=>Math.min(1,Math.max(0,n));
+    let u=0,raf=null,grab=null,direction=1,goal=0;
+    function paint(v){
+      u=clamp(v);const pc=Math.round(u*100);
+      xp.style.setProperty('--u',u.toFixed(5));
+      xp.style.setProperty('--alpha',clamp((u-.72)/.24).toFixed(4));
+      b.setAttribute('aria-valuenow',pc);
+      b.setAttribute('aria-valuetext',pc===0?tr('Assembled','已组合'):pc===100?tr('Exploded','已拆开'):tr(pc+'% open','已拆开 '+pc+'%'));
+      markers.inert=u<.88;xp.classList.toggle('separated',u>=.88);
+      if(u>=.999)direction=-1;
+      if(u<=.001)direction=1;
+    }
+    function cancel(){if(raf!==null)cancelAnimationFrame(raf);raf=null}
+    function move(end){
+      cancel();goal=clamp(end);
+      const from=u,t0=performance.now(),ms=Math.max(260,Math.abs(goal-from)*960);
+      direction=goal>from?1:-1;
+      if(reduced.matches||Math.abs(goal-from)<.001){paint(goal);return}
+      const tick=now=>{
+        const t=clamp((now-t0)/ms);paint(from+(goal-from)*t*t*(3-2*t));
+        if(t<1)raf=requestAnimationFrame(tick);else{paint(goal);raf=null}
+      };
+      raf=requestAnimationFrame(tick);
+    }
+    function toggle(){move(raf!==null?(goal>.5?0:1):(direction===1?1:0))}
+    rail.addEventListener('pointerdown',e=>{
+      if(grab||!e.isPrimary||e.button!==0)return;
+      const box=rail.getBoundingClientRect(),inside=b.contains(e.target);
+      const going=raf!==null?goal:null;
+      cancel();grab={id:e.pointerId,x:e.clientX,start:u,w:box.width,left:box.left,inside,moved:false,going};
+      rail.setPointerCapture(e.pointerId);b.focus({preventScroll:true});
+      if(!inside)paint((e.clientX-box.left)/box.width);
+    });
+    rail.addEventListener('pointermove',e=>{
+      const g=grab;if(!g||e.pointerId!==g.id)return;
+      if(Math.abs(e.clientX-g.x)>3)g.moved=true;
+      if(g.moved){
+        const value=g.inside?g.start+(e.clientX-g.x)/g.w:(e.clientX-g.left)/g.w;
+        direction=value>=u?1:-1;paint(value);
+      }
+    });
+    function release(e){
+      if(!grab||grab.id!==e.pointerId)return;
+      const g=grab;grab=null;
+      if(rail.hasPointerCapture(e.pointerId))rail.releasePointerCapture(e.pointerId);
+      if(e.type==='pointerup'&&!g.moved&&g.inside){
+        if(g.going!==null)move(g.going>.5?0:1);else toggle();
+      }
+    }
+    for(const k of ['pointerup','pointercancel','lostpointercapture'])rail.addEventListener(k,release);
+    b.addEventListener('click',e=>{if(e.detail===0)toggle()});
+    b.addEventListener('keydown',e=>{
+      const vals={ArrowRight:u+.05,ArrowUp:u+.05,ArrowLeft:u-.05,ArrowDown:u-.05,PageUp:u+.25,PageDown:u-.25,End:1,Home:0};
+      if(Object.hasOwn(vals,e.key)){e.preventDefault();cancel();direction=vals[e.key]>u?1:-1;paint(vals[e.key])}
+    });
+    function highlight(n){
+      xp.dataset.active=n;
+      for(const img of xp.querySelectorAll('[data-kit]'))img.classList.toggle('selected',img.dataset.kit===n);
+      for(const link of xp.querySelectorAll('[data-pin]'))link.classList.toggle('active',link.dataset.pin===n);
+    }
+    for(const det of items){
+      det.addEventListener('toggle',()=>{
+        if(det.open){
+          for(const other of items)if(other!==det)other.open=false;
+          highlight(det.dataset.pin);
+        } else if(!items.some(t=>t.open))highlight('');
+      });
+      det.querySelector('summary').addEventListener('click',()=>{if(!det.open)for(const other of items)if(other!==det&&other.open)other.open=false;if(u<.99)move(1)});
+    }
+    for(const spot of all('.xp-pin')){
+      spot.addEventListener('click',()=>{
+        const item=items[Number(spot.dataset.pin)-1];
+        for(const other of items)if(other!==item&&other.open)other.open=false;
+        item.open=true;highlight(spot.dataset.pin);
+        if(matchMedia('(max-width:760px)').matches&&item.getBoundingClientRect().bottom>innerHeight-32)
+          item.scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'});
+      });
+    }
+    highlight('3');paint(0);
+  }
 
   if(byId("mech")){
   // Two radial tiers. Keep the folded tips within the 52-unit neck until
